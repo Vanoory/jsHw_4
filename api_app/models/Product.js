@@ -1,0 +1,14 @@
+const mongoose = require('mongoose');
+
+const productSchema = new mongoose.Schema(
+    {
+        title: { type: String, required: true },
+        sku: { type: String, required: true },
+        price: { type: Number, required: true },
+        categoryId: { ref: 'categories', type: mongoose.Schema.Types.ObjectId },
+        description: { type: String }
+    },
+    { timestamps: true }
+);
+
+module.exports = mongoose.model('products', productSchema);
